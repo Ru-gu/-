@@ -1,0 +1,84 @@
+{
+  "app": {
+    "title": "Schulte Grid",
+    "subtitle": "Attention & peripheral vision training"
+  },
+  "nav": {
+    "train": "Train",
+    "leaderboard": "Leaderboard",
+    "history": "My runs"
+  },
+  "auth": {
+    "login": "Sign in",
+    "register": "Sign up",
+    "logout": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "nickname": "Nickname",
+    "guestHint": "Sign in to join the leaderboard",
+    "loginSuccess": "Welcome back!",
+    "registerSuccess": "Account created!",
+    "errors": {
+      "INVALID_CREDENTIALS": "Invalid email or password",
+      "EMAIL_EXISTS": "Email already registered",
+      "INVALID_INPUT": "Please enter valid info (password min. 6 chars)"
+    }
+  },
+  "difficulty": {
+    "label": "Level",
+    "3": "Beginner 3×3",
+    "4": "Easy 4×4",
+    "5": "Standard 5×5",
+    "6": "Expert 6×6"
+  },
+  "theme": {
+    "label": "Theme",
+    "sakura": "Sakura",
+    "ocean": "Ocean",
+    "lemon": "Lemon",
+    "night": "Night"
+  },
+  "game": {
+    "find": "Find {n}",
+    "time": "Time",
+    "mistakes": "Mistakes",
+    "start": "Start",
+    "reset": "Reset",
+    "ready": "Ready",
+    "playing": "Playing",
+    "notEligible": "Not eligible for ranking",
+    "zeroOnly": "Zero mistakes required to rank",
+    "correct": "Nice!",
+    "finished": "Done!",
+    "resultTime": "Time: {time}",
+    "resultMistakes": "{n} mistake(s)",
+    "notEligibleMsg": "{n} mistake(s). This run does not qualify for the leaderboard. Finish with zero mistakes to rank.",
+    "eligibleMsg": "Zero mistakes! Score submitted.",
+    "rankMsg": "Global rank #{rank}",
+    "newPb": "New personal best!",
+    "loginToRank": "Sign in to submit your score",
+    "sessionError": "Could not start session. Check your connection."
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "subtitle": "Zero-mistake challenge · Ranked by time",
+    "all": "All time",
+    "week": "This week",
+    "size": "Grid",
+    "rank": "#",
+    "player": "Player",
+    "time": "Time",
+    "empty": "No zero-mistake runs yet. Be the first on the board.",
+    "loading": "Loading…"
+  },
+  "history": {
+    "title": "My runs",
+    "subtitle": "Includes practice runs with mistakes",
+    "pb": "Ranked PB",
+    "noPb": "No ranked zero-mistake PB yet",
+    "noRuns": "No practice runs yet",
+    "recent": "Recent runs",
+    "mistakes": "{n} mistake(s)",
+    "perfect": "Perfect"
+  }
+}

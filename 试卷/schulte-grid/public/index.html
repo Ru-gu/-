@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="sakura">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schulte Grid · 舒尔特方格</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <div class="bg-deco" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="header card">
+        <div class="brand">
+          <span class="logo">🎯</span>
+          <div>
+            <h1 data-i18n="app.title">舒尔特方格</h1>
+            <p class="sub" data-i18n="app.subtitle">注意力与视野训练</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <select id="themeSelect" class="select" aria-label="theme">
+            <option value="sakura" data-i18n="theme.sakura">樱花</option>
+            <option value="ocean" data-i18n="theme.ocean">海洋</option>
+            <option value="lemon" data-i18n="theme.lemon">柠檬</option>
+            <option value="night" data-i18n="theme.night">夜空</option>
+          </select>
+          <button type="button" id="langBtn" class="btn btn-ghost btn-sm">EN</button>
+          <span id="userNick" class="nick hidden"></span>
+          <button type="button" id="authBtn" class="btn btn-primary btn-sm" data-i18n="auth.login">登录</button>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm hidden" data-i18n="auth.logout">退出</button>
+        </div>
+      </header>
+
+      <nav class="tabs card">
+        <button type="button" class="tab active" data-tab="train" data-i18n="nav.train">训练</button>
+        <button type="button" class="tab" data-tab="leaderboard" data-i18n="nav.leaderboard">排行榜</button>
+        <button type="button" class="tab" data-tab="history" data-i18n="nav.history">我的记录</button>
+      </nav>
+
+      <!-- 训练 -->
+      <section id="panelTrain" class="panel card">
+        <div class="diff-row">
+          <span class="label" data-i18n="difficulty.label">难度</span>
+          <div class="chips" id="sizeChips"></div>
+        </div>
+
+        <div class="status-row">
+          <span id="targetPill" class="pill muted" data-i18n="game.zeroOnly">仅零失误可上榜</span>
+          <span id="ineligibleTag" class="tag-warn hidden" data-i18n="game.notEligible">已失去上榜资格</span>
+        </div>
+
+        <div id="grid" class="grid" style="--n: 5"></div>
+
+        <div class="stats">
+          <div>
+            <span class="stat-label" data-i18n="game.time">用时</span>
+            <strong id="timeDisplay">0.0s</strong>
+          </div>
+          <div>
+            <span class="stat-label" data-i18n="game.mistakes">错误</span>
+            <strong id="mistakeDisplay">0</strong>
+          </div>
+        </div>
+
+        <p id="resultMsg" class="result-msg hidden"></p>
+        <p id="guestHint" class="hint" data-i18n="auth.guestHint">登录后可参与排行榜</p>
+
+        <div class="actions">
+          <button type="button" id="startBtn" class="btn btn-primary" data-i18n="game.start">开始</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost" data-i18n="game.reset">重置</button>
+        </div>
+      </section>
+
+      <!-- 排行榜 -->
+      <section id="panelLb" class="panel card hidden">
+        <h2 data-i18n="leaderboard.title">排行榜</h2>
+        <p class="sub" data-i18n="leaderboard.subtitle">零失误挑战榜 · 按用时排序</p>
+        <div class="lb-filters">
+          <div class="chips" id="lbSizeChips"></div>
+          <div class="tabs-inline">
+            <button type="button" class="tab-sm active" data-period="all" data-i18n="leaderboard.all">总榜</button>
+            <button type="button" class="tab-sm" data-period="week" data-i18n="leaderboard.week">本周</button>
+          </div>
+        </div>
+        <p id="lbLoading" class="empty hidden" data-i18n="leaderboard.loading">加载中…</p>
+        <p id="lbEmpty" class="empty hidden" data-i18n="leaderboard.empty">暂无记录</p>
+        <table id="lbTable" class="table hidden">
+          <thead>
+            <tr>
+              <th data-i18n="leaderboard.rank">名次</th>
+              <th data-i18n="leaderboard.player">玩家</th>
+              <th data-i18n="leaderboard.time">用时</th>
+            </tr>
+          </thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 我的记录 -->
+      <section id="panelHistory" class="panel card hidden">
+        <h2 data-i18n="history.title">我的记录</h2>
+        <p class="sub" data-i18n="history.subtitle">含练习与有误记录</p>
+        <div id="historyLogin" class="empty" data-i18n="auth.guestHint">登录后可查看</div>
+        <div id="historyContent" class="hidden">
+          <h3 class="section-title" data-i18n="history.pb">上榜最佳</h3>
+          <ul id="pbList" class="pb-list"></ul>
+          <p id="noPb" class="muted hidden" data-i18n="history.noPb">暂无上榜记录</p>
+          <h3 class="section-title" data-i18n="history.recent">最近练习</h3>
+          <ul id="runList" class="run-list"></ul>
+          <p id="noRuns" class="empty hidden" data-i18n="history.noRuns">暂无记录</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 登录弹窗 -->
+    <div id="authModal" class="modal-overlay hidden">
+      <div class="modal card">
+        <button type="button" class="modal-close" id="modalClose" aria-label="close">×</button>
+        <h2 id="modalTitle" data-i18n="auth.login">登录</h2>
+        <form id="authForm">
+          <label>
+            <span data-i18n="auth.email">邮箱</span>
+            <input id="authEmail" type="email" required autocomplete="email" />
+          </label>
+          <label id="nickLabel" class="hidden">
+            <span data-i18n="auth.nickname">昵称</span>
+            <input id="authNick" type="text" maxlength="24" />
+          </label>
+          <label>
+            <span data-i18n="auth.password">密码</span>
+            <input id="authPass" type="password" required minlength="6" autocomplete="current-password" />
+          </label>
+          <p id="authError" class="error hidden"></p>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary" id="authSubmit" data-i18n="auth.login">登录</button>
+            <button type="button" class="btn btn-ghost" id="authSwitch" data-i18n="auth.register">注册</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/js/i18n.js"></script>
+    <script type="module" src="/js/api.js"></script>
+    <script type="module" src="/js/game.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

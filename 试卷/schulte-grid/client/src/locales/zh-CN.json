@@ -1,0 +1,84 @@
+{
+  "app": {
+    "title": "舒尔特方格",
+    "subtitle": "注意力与视野训练"
+  },
+  "nav": {
+    "train": "训练",
+    "leaderboard": "排行榜",
+    "history": "我的记录"
+  },
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "logout": "退出",
+    "email": "邮箱",
+    "password": "密码",
+    "nickname": "昵称",
+    "guestHint": "登录后可参与排行榜",
+    "loginSuccess": "欢迎回来！",
+    "registerSuccess": "注册成功！",
+    "errors": {
+      "INVALID_CREDENTIALS": "邮箱或密码错误",
+      "EMAIL_EXISTS": "该邮箱已注册",
+      "INVALID_INPUT": "请填写有效信息（密码至少 6 位）"
+    }
+  },
+  "difficulty": {
+    "label": "难度",
+    "3": "入门 3×3",
+    "4": "简单 4×4",
+    "5": "标准 5×5",
+    "6": "困难 6×6"
+  },
+  "theme": {
+    "label": "主题",
+    "sakura": "樱花",
+    "ocean": "海洋",
+    "lemon": "柠檬",
+    "night": "夜空"
+  },
+  "game": {
+    "find": "请找数字 {n}",
+    "time": "用时",
+    "mistakes": "错误",
+    "start": "开始",
+    "reset": "重置",
+    "ready": "准备",
+    "playing": "进行中",
+    "notEligible": "已失去上榜资格",
+    "zeroOnly": "仅零失误可上榜",
+    "correct": "正确！",
+    "finished": "完成！",
+    "resultTime": "本次用时 {time}",
+    "resultMistakes": "错误 {n} 次",
+    "notEligibleMsg": "本局有 {n} 次错误，不计入排行榜。零失误即可完成上榜。",
+    "eligibleMsg": "零失误！成绩已提交。",
+    "rankMsg": "全服第 {rank} 名",
+    "newPb": "刷新个人最佳！",
+    "loginToRank": "登录后可参与排行榜",
+    "sessionError": "无法开始会话，请检查网络"
+  },
+  "leaderboard": {
+    "title": "排行榜",
+    "subtitle": "零失误挑战榜 · 按用时排序",
+    "all": "总榜",
+    "week": "本周",
+    "size": "难度",
+    "rank": "名次",
+    "player": "玩家",
+    "time": "用时",
+    "empty": "暂无零失误记录，成为第一个上榜的人吧",
+    "loading": "加载中…"
+  },
+  "history": {
+    "title": "我的记录",
+    "subtitle": "含练习与有误记录",
+    "pb": "上榜最佳",
+    "noPb": "暂无零失误上榜记录",
+    "noRuns": "暂无练习记录",
+    "recent": "最近练习",
+    "mistakes": "{n} 次错误",
+    "perfect": "零失误"
+  }
+}
